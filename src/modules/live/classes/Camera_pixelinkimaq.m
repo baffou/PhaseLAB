@@ -231,8 +231,8 @@ classdef Camera_pixelinkimaq  <  CameraLive & Camera
                 numbers = regexp(varargin{1}, '[+-]?\d*\.?\d+', 'match');
                 dims.width  = str2double(numbers{1});
                 dims.height = str2double(numbers{2});
-                dims.left   = 1 + floor((2048-str2double(numbers{1}))/2);
-                dims.top    = 1 + floor((2448-str2double(numbers{2}))/2);
+                dims.top   = floor((5472-str2double(numbers{1}))/2);
+                dims.left    = floor((3648-str2double(numbers{2}))/2);
 
             elseif nargin == 5 && isnumeric([varargin{1:end}]) % setCameraROI(2560,2160,1,1)
                         dims.width  = varargin{1};
@@ -245,7 +245,7 @@ classdef Camera_pixelinkimaq  <  CameraLive & Camera
 
             
             % Set ROI
-            obj.hndl.vid.ROIposition = [dims.left, dims.top, dims.width, dims.height];
+            obj.hndl.vid.ROIposition = [dims.top, dims.left, dims.width, dims.height];
 
                      
         end
