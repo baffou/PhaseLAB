@@ -89,9 +89,9 @@ classdef FcropParameters < matlab.mixin.Copyable  %parameters of the crop in the
             dx = dx*Nratio;
             
             x2 = x0-dy;
-            y2 = y0+dx;
+            y2 = round(y0+dx);
             
-            x2 = x2/Nratio;
+            x2 = round(x2/Nratio);
            
             obj2 = FcropParameters(x2, y2, obj.R, obj.Nx, obj.Ny, definition = obj.definition, FcropShape = obj.FcropShape,zeta = obj.zetaTheo);
         end
@@ -132,8 +132,9 @@ classdef FcropParameters < matlab.mixin.Copyable  %parameters of the crop in the
             %     rx = obj.R(1);
             % end        
             % rxn = round(rx);
-            rxn = obj.Nx/(2*obj.zetaTheo);
-            xx = round(obj.x-rxn : obj.x+rxn-1);
+            zeta0 = round(obj.zetaTheo,1);
+            rxn = obj.Nx/(2*zeta0);
+            xx = round(obj.x-rxn) : round(obj.x+rxn-1);
             if nargin == 2
                 xx = xx(index);
             end
@@ -147,8 +148,9 @@ classdef FcropParameters < matlab.mixin.Copyable  %parameters of the crop in the
             %     ry = obj.R(2);
             % end
             % ryn = round(ry);
-            ryn = obj.Ny/(2*obj.zetaTheo);
-            yy = round(obj.y-ryn : obj.y+ryn-1);
+            zeta0 = round(obj.zetaTheo,1);
+            ryn = obj.Ny/(2*zeta0);
+            yy = round(obj.y-ryn) : round(obj.y+ryn-1);
             if nargin == 2
                 yy = yy(index);
             end

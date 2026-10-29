@@ -37,6 +37,8 @@ classdef Microscope  <  handle & matlab.mixin.Copyable
         NA       % numerical aperture of the objective lens
         objBrand % Brand of the objective lens
         pxSize   % pixel size at the focal plane (usually in the 60 nm range)
+        Lx       % Field of view width
+        Ly       % field of view height
     end
     
     properties
@@ -216,9 +218,17 @@ classdef Microscope  <  handle & matlab.mixin.Copyable
             val = abs( obj.CGcam.dxSize()/obj.M );
         end
 
-        function val = get.M(m)
+        function val = get.M(obj)
             %val = -m.Mobj*m.CGcam.zoom*m.f_TL/m.f_brand;
-            val = -m.Mobj*m.f_TL/m.f_brand; % I remove the zoom from this expression to match the camera-shrink description
+            val = -obj.Mobj*obj.f_TL/obj.f_brand; % I remove the zoom from this expression to match the camera-shrink description
+        end
+
+        function val = get.Lx(obj)
+            val = obj.pxSize*obj.CGcam.Camera.Nx; % I remove the zoom from this expression to match the camera-shrink description
+        end
+
+        function val = get.Ly(obj)
+            val = obj.pxSize*obj.CGcam.Camera.Ny; % I remove the zoom from this expression to match the camera-shrink description
         end
 
     end

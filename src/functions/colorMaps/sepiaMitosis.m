@@ -1,7 +1,7 @@
-function colMap = sepiaMitosis()
+function colMap = sepiaMitosis(val)
 
 
-colMap = [sepia ; flipud(invertedGreen)];
+colMap = [sepia(val/2) ; flipud(invertedGreen(val/2))];
 
 
 

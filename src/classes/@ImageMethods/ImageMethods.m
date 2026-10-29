@@ -49,7 +49,7 @@ classdef ImageMethods  <  handle & matlab.mixin.Copyable
             if ~isempty(obj.Illumination)
                 val = obj.Illumination.lambda;
             else
-                val = 600e-9
+                val = 600e-9;
                 warning('no Illumination method define for this object. lambda returns 600 nm by default this time.')
             end
         end
@@ -589,7 +589,7 @@ classdef ImageMethods  <  handle & matlab.mixin.Copyable
             val = 5.56*1e-3 * obj.OPD*1e9;
         end
 
-        function [obj, params] = crop(obj0,opt)
+        function [objOut, params] = crop(obj0,opt)
             arguments
                 obj0
                 opt.xy1 = []
@@ -613,17 +613,17 @@ classdef ImageMethods  <  handle & matlab.mixin.Copyable
             else
                 obj=obj0;
             end
-            No = size(obj,1);
+            No = size(obj0,1);
             params.xy = zeros(No,4);
             params.Center = zeros(No,2);
-            Np = size(obj,2); % in case many color or polar images, crop them all the same way
+            Np = size(obj0,2); % in case many color or polar images, crop them all the same way
             sizeIm = [0 0]; % [Ny Nx] image size initialization
             for io = 1:No
-                if sum(sizeIm ~= size(obj(io,1).OPD)) || opt.redo % redo the crop, if the size of the image is not the same as the previous one, or if the redo option is specified
+                if sum(sizeIm ~= size(obj0(io,1).OPD)) || opt.redo % redo the crop, if the size of the image is not the same as the previous one, or if the redo option is specified
                     if ~isempty(opt.app)
                         boxObj = opt.app;
                     else
-                        boxObj = obj(io,:);
+                        boxObj = obj0(io,:);
                     end
 
                     if isnumeric(opt.Center)
@@ -721,6 +721,9 @@ classdef ImageMethods  <  handle & matlab.mixin.Copyable
                         obj(io,ip).TMP = obj0(io,ip).TMP(y1:y2,x1:x2);
                     end
                 end
+            end
+            if nargout
+                objOut=obj;
             end
 
 
