@@ -95,7 +95,11 @@ classdef Camera  <  handle & matlab.mixin.Copyable
             
         end
 
-        function obj2 = makeAlive(obj)
+        function obj2 = makeAlive(obj,opt)
+            arguments
+                obj
+                opt.setupSDK logical = true
+            end
             switch obj.brand
                 case 'Andor'
                     obj2 = Camera_Andor(obj);
@@ -113,6 +117,9 @@ classdef Camera  <  handle & matlab.mixin.Copyable
                     obj2 = Camera_Thorlabs(obj);
                 otherwise
                     disp(obj.brand+" not implemented")
+            end
+            if opt.setupSDK
+                obj2.setupSDK()
             end
         end
 

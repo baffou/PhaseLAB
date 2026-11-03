@@ -57,7 +57,7 @@ classdef Camera_Andor  <  CameraLive & Camera
 
             switch val
                 case {'on','On'} % turn on the camera
-                    obj.setupSDK()
+
 
                     try
                         AT_FinaliseLibrary()
