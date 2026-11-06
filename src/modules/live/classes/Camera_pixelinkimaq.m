@@ -50,7 +50,7 @@ classdef Camera_pixelinkimaq  <  CameraLive & Camera
 
             switch val
                 case {'on','On'} % turn on the camera
-                    obj.setupSDK()
+
 
                     try
                         obj.hndl.vid = videoinput('pixelinkimaq',1,'MONO16_5472x3648');
@@ -224,6 +224,33 @@ classdef Camera_pixelinkimaq  <  CameraLive & Camera
         function val = getROI(obj)
             val = [obj.left obj.top obj.left+obj.width-1 obj.top+obj.height-1];
         end
+
+        function setCameraROI(obj,varargin)
+            if nargin == 2 && ischar(varargin{1}) % setCameraROI('2560 x 2160')
+
+                numbers = regexp(varargin{1}, '[+-]?\d*\.?\d+', 'match');
+                dims.width  = str2double(numbers{1});
+                dims.height = str2double(numbers{2});
+                dims.top   = floor((5472-str2double(numbers{1}))/2);
+                dims.left    = floor((3648-str2double(numbers{2}))/2);
+
+            elseif nargin == 5 && isnumeric([varargin{1:end}]) % setCameraROI(2560,2160,1,1)
+                        dims.width  = varargin{1};
+                        dims.height = varargin{2};
+                        dims.top    = varargin{3};
+                        dims.left   = varargin{4};
+            else
+                error('Error in the inputs of setCameraROI')
+            end
+
+            
+            % Set ROI
+            obj.hndl.vid.ROIposition = [dims.top, dims.left, dims.width, dims.height];
+
+                     
+        end
+
+
    end
     
     methods(Static)
