@@ -240,7 +240,7 @@ for loop = 1:nLoop
         c(4) = m2.b(4);
 
         for iz = 1:m2.mesh.npx-1
-            GreenTbigF1 = fft2(GreenT_3D(:,:,m1.mesh.npx+iz-1));
+            GreenTbigF1 = fft2(GreenT_3D(:,:,m1.mesh.npx+iz));
             TrBig1 = ifft2(PrBigF.*GreenTbigF1);
             dz = abs((m2.mesh.z(iz+1)-m2.mesh.z(iz)));
 

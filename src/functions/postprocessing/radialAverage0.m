@@ -1,30 +1,32 @@
 function [profile, w, cx, cy] = radialAverage0(IMG, center, Rmax, opt)
     arguments
         IMG
-        center
-        Rmax
-        opt.centerMethod (1,:) {mustBeMember(opt.centerMethod,{'1pixel','9pixelAverage'})} = '9pixelAverage'
+        center = []
+        Rmax = []
+        opt.centerMethod (1,:) {mustBeMember(opt.centerMethod,{'1pixel','9pixelAverage'})} = '1pixel'
     end
     % computes the radial average of the image IMG around the cx,cy point
     % w is the vector of radii starting from zero
     [Ny,Nx] = size(IMG);
     
     
-    if nargin==1
+    if isempty(center) && isempty(Rmax)
         hh = figure();
         imagesc(IMG);
         set(gca,'dataAspectRatio',[1 1 1])
         [cx, cy] = ginput(1);
         w = 1:floor(0.9*sqrt(Nx*Nx+Ny*Ny)/2);
+        cx = round(cx);
+        cy = round(cy);
         
         while isvalid(hh)
             pause(0.1)
         end
-    elseif nargin==2
+    elseif isempty(Rmax)
         cx = round(center(1));
         cy = round(center(2));
         w = 1:floor(0.9*sqrt(Nx*Nx+Ny*Ny)/2);
-    elseif nargin==3
+    else
         cx = round(center(1));
         cy = round(center(2));
         
@@ -43,11 +45,13 @@ function [profile, w, cx, cy] = radialAverage0(IMG, center, Rmax, opt)
         values = IMG(mask); % without smooth
         profile(ii) = mean( values(:) );
     end
+
     if strcmp(opt.centerMethod, '1pixel')
-        profile(1) = IMG(cy,cx);
+        profile1 = IMG(cy,cx);
     else
-        profile(1) = mean(mean(IMG(cy-1:cy+1,cx-1:cx+1)));
+        profile1 = mean(mean(IMG(cy-1:cy+1,cx-1:cx+1)));
     end
+    profile = [profile1;profile];
 end
 
 

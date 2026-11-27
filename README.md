@@ -1,4 +1,4 @@
-# PhaseLAB
+# PhaseLAB toolbox
 
 Welcome to the PhaseLAB toolbox, created to help you deal with wavefront and phase images acquired using QLSI / CGM.
 
@@ -10,6 +10,21 @@ You need the following Matlab packages:
 
 
 PhaseLAB is licensed under the Creative Commons Attribution-NonCommercial (CC BY-NC) license. This means you are free to use, share, and modify the software, but only for non-commercial purposes
+
+
+## Authors and Contributors
+
+### Creator and lead developer
+Guillaume Baffou — Original author, project maintainer, and principal developer.
+
+### Contributors
+
+Baptiste Marthy — Contributed to the live modules.
+
+Julien Flamant — Contributed to the polarization-resolved CGM module.
+
+Ermes Peci – Contribution of the temperature processing module. 
+
 
 ## Toolbox Documentation
 

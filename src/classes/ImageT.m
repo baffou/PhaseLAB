@@ -22,11 +22,33 @@ classdef ImageT   <   ImageMethods
                 W = [] % OPD map
                 T = [] % transmittance map
             end
+            if nargin == 0
+                return
+            end
+            if nargin == 1 % ImageT(n)
+                obj = repmat(ImageT(),TMP,1);
+                return
+            end
             obj.OPD = W;
             obj.TMP = TMP;
             obj.HSD = H;
             obj.T = T;
         end
+
+        function bool = is_empty(obj)
+            % return 1 if the object is empty, or if all the properties are empty
+            No = numel(obj);
+            val = zeros(No,1);
+            for io = 1:No
+                if isempty(obj(io))
+                    val(io) = 1;
+                else
+                    val(io) = isempty(obj(io).TMP);
+                end
+            end
+            bool = logical(val);
+        end
+
 
         function val = get.Nx(obj)
             if ~isempty(obj.TMP)

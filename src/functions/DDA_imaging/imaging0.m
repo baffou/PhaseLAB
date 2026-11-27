@@ -52,8 +52,8 @@ kmax = pi*Npx/ImSize;
 
 %dk = kmax/(Npx);        % other valid expression
 dk = 2*pi/ImSize;        % pixel size in Fourier space
-kxx = -kmax:dk:kmax-dk; % x component of wavevector
-kyy = -kmax:dk:kmax-dk; % y component of wavevector
+kxx = linspace(-kmax,kmax-dk,Npx); % x component of wavevector
+kyy = kxx; % y component of wavevector
 % initialization
 Ekprimex = zeros(length(kxx),length(kyy));
 Ekprimey = zeros(length(kxx),length(kyy));

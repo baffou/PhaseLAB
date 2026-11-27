@@ -574,8 +574,9 @@ classdef ImageQLSI   <   ImageMethods
         end        
 
         function [objOut, params] = normT(obj0,val,opt)
-            % applies a factor to the T image so that the average value of
+            % normalizes by a factor the T image so that the average value of
             % the selected area is 1.
+            % T -> T/val
             arguments
                 obj0
                 val = 0 % normalization by a number, all the Name Value are ignored if val ≠ 0 
@@ -924,7 +925,7 @@ classdef ImageQLSI   <   ImageMethods
 
             for io = 1:No
                 try
-                    [tmp, hsd, GreenFunction,GreenT_z0] = opd2tmp0(obj(io).OPD,obj(io).Microscope,Med,'g',opt.g,'nLoop',...
+                    [tmp, hsd, GreenFunction,GreenT_z0] = opd2tmp0bis(obj(io).OPD,obj(io).Microscope,Med,'g',opt.g,'nLoop',...
                         opt.nLoop,'alpha',opt.alpha,'smoothing',opt.smoothing,...
                         'imExpander',opt.imExpander,'T0',opt.T0,'zT',opt.zT, ...
                         'GreenOPD',opt.GreenOPD, ...
@@ -936,7 +937,13 @@ classdef ImageQLSI   <   ImageMethods
                     objT(io).Illumination = obj(io).Illumination;
                     objT(io).pxSizeCorrection = obj(io).pxSizeCorrection;
                 catch
-                    objT(io) = ImageT();
+                    warning("image "+io+" not computed. Either too large or computation diverges")
+                    Nx0 = obj(io).Nx;
+                    Ny0 = obj(io).Ny;
+                    objT(io) = ImageT(NaN(Ny0,Nx0), NaN(Ny0,Nx0), obj(io).OPD, obj(io).T);
+                    objT(io).Microscope = obj(io).Microscope;
+                    objT(io).Illumination = obj(io).Illumination;
+                    objT(io).pxSizeCorrection = obj(io).pxSizeCorrection;
                 end
             end
         end

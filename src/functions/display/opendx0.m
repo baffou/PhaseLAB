@@ -6,7 +6,7 @@ arguments
     opt.theta = 0
     opt.ampl = 10
     opt.zrange = []
-    opt.colorMap =  Sepia
+    opt.colorMap =  sepia
     opt.title = []
     opt.factor = 1 % correction factor, for instance 5.55e-3 to convert the OPD color scale into dry mass
     opt.clabel = ''

@@ -291,6 +291,7 @@ classdef Dipole
             IM.Microscope = MI;
 
         end
+        
         function figure(obj)
             % obj.figure()
             % display the geometry of the dipole(s) system

@@ -6,6 +6,6 @@
 "Ny": 2160,
 "fullWellCapacity": 30000,
 "bitDepth": 16,
-"offset":100,
+"offset":0,
 "colorChannels":1
 }

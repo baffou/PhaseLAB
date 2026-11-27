@@ -1,4 +1,4 @@
-function profile=radialAverage(obj,opt)
+function profile = radialAverage(obj,opt)
 % returns
 % profile.T
 % profile.W

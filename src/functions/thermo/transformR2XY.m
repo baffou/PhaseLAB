@@ -16,7 +16,7 @@ X = -nx+0.5:nx-0.5;
 Y = (-ny+0.5:ny-0.5)';
 Rpx = sqrt(ones(2*ny,1)*(X.*X)+(Y.*Y)*ones(1,2*nx));
 
-Image = interp1(rhoF,F,pxSize*floor(Rpx+0.5)); % +0.5 car le pixel n°1 de F correspond à une distance de pixel/2
+Image = interp1(rhoF,F,pxSize*Rpx,'linear','extrap'); % +0.5 car le pixel n°1 de F correspond à une distance de pixel/2
 
 
 

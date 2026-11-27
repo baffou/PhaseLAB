@@ -284,8 +284,8 @@ for ii = 1:Nf
 
             if strcmpi(opt.Tnormalisation(ii),'subtraction')
                 T = abs(Im_int) - abs(Rf_int);
-            elseif opt.Tnormalisation(ii)
-                T = abs(Im_int)./abs(Rf_int);
+            elseif opt.Tnormalisation(ii) && ~opt.noRef
+                T = abs(Im_int./Rf_int);
             else
                 T = abs(Im_int);
             end

@@ -102,6 +102,14 @@ classdef MediumT
                 error(['the material ''' obj.name ''' is not in the database.\n'])
             end
         end
+
+        function value = dndT(obj,T0)
+            B1 = obj.b(1);
+            B2 = obj.b(2);
+            B3 = obj.b(3);
+            B4 = obj.b(4);
+            value = (B1+2*B2*T0+3*B3*T0*T0+4*B4*T0*T0*T0);
+        end
         
         function obj = set.h(obj,height)
             if ~isnumeric(height)

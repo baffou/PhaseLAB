@@ -34,7 +34,7 @@ if nargin==4
     z = [universe(1).mesh.z(universe(1).mesh.npx:-1:2) universe(2).mesh.z];
     nz = length(z);
     Green = zeros(2*ny,2*nx,nz);
-    for ll = 1:nz-1
+    for ll = 1:nz
         zz = z(ll);
         rhoBig = sqrt(xxBig.*xxBig+yyBig.*yyBig + zz*zz);
 
