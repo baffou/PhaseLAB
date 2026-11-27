@@ -43,7 +43,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
             end
 
             % setup the SDK
-            Camera_Thorlabs.setupSDK();
+            %Camera_Thorlabs.setupSDK();
 
         end
 
@@ -76,7 +76,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
 
                 case {'off','Off'}        
                     disp('Stopping software triggered image acquisition.');
-                    obj.hndl.Disarm;
+
                     
                     % Release the camera
                     disp('Releasing the camera');
@@ -89,6 +89,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
                     % Release the TLCameraSDK.
                     obj.tlCameraSDK.Dispose;
                     delete(obj.tlCameraSDK);
+                    rcout = 0;
             end
         end
 
@@ -102,12 +103,12 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
             end
             
             obj.hndl.Gain = 0; % Set the Gain
-            obj.hndl.MaximumNumberOfFramesToQueue = 10; % Set the FIFO frame buffer size. Default size is 1.
+            obj.hndl.MaximumNumberOfFramesToQueue = 1; % Set the FIFO frame buffer size. Default size is 1.
             switch triggerMode
                 case {'Software','Internal'}
-                    obj.hndl.OperationMode = Thorlabs.TSI.TLCameraInterfaces.OperationMode.HardwareTriggered;
-                case 'External'
                     obj.hndl.OperationMode = Thorlabs.TSI.TLCameraInterfaces.OperationMode.SoftwareTriggered;
+                case 'External'
+                    obj.hndl.OperationMode = Thorlabs.TSI.TLCameraInterfaces.OperationMode.HardwareTriggered;
             end
             
             obj.hndl.FramesPerTrigger_zeroForUnlimited = 0;% Set the number of frames per software trigger
@@ -222,7 +223,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
             end
             
             % Camera must be disarmed
-            obj.stopAcquisition();
+            %obj.stopAcquisition();
             
             % Set ROI
             roi = obj.hndl.ROIAndBin;
@@ -236,7 +237,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
         end
 
         function setExpTime(obj,val)
-             obj.hndl.ExposureTime_us = val*1e3;% Set exposure time and gain of the camera in us.
+             obj.hndl.ExposureTime_us = val*1e6;% Set exposure time and gain of the camera in us.
 
         end
 
@@ -248,7 +249,7 @@ classdef Camera_Thorlabs  <  CameraLive & Camera
         % get/set methods
 
         function val = get.expTime(obj)
-            val = AT_GetFloat(obj.hndl,'ExposureTime');
+            val = obj.hndl.ExposureTime_us*1e-6;
         end
 
         function set.width(obj, val)

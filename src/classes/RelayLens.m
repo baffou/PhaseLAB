@@ -1,7 +1,7 @@
 classdef RelayLens  <  handle & matlab.mixin.Copyable
     properties(SetAccess = {?JS,?CGcamera})
         model 
-        zoom (1,1) {mustBeNumeric}
+        zoom
         chromatic  logical = false
     end
 
@@ -16,11 +16,16 @@ classdef RelayLens  <  handle & matlab.mixin.Copyable
     methods
 
         function obj = RelayLens(var1)
+            arguments
+                var1 = []
+            end
             % RelayLens('VZM300')
             % RelayLens(1.11)
             if nargin==1
                 if istext(var1) % RelayLens('VZM300')
                     obj = jsonImport(strcat(var1,'.json'));
+                elseif isempty(var1)
+                    obj = RelayLens.empty();
                 elseif isnumeric(var1) % RelayLens(1.11)
                     obj.model = 'custom';
                     obj.zoom = abs(var1);

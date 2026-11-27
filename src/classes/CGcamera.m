@@ -15,7 +15,7 @@ classdef CGcamera  <  handle & matlab.mixin.Copyable
     properties(Dependent)
         dxSize   % apparent dexel size p'=p*Z, can be different from the actual dexel size p=Camera.dxSize
         zeta
-        zoom (1,1) {mustBeNumeric}
+        zoom (1,1) 
     end
 
     %properties(SetAccess = public,GetAccess = private)
@@ -138,7 +138,7 @@ classdef CGcamera  <  handle & matlab.mixin.Copyable
                 if isa(varargin{3},'RelayLens')
                     obj.RL = varargin{3};
                 else % Z
-                    obj.RL = RelayLens(1); % By default, when a custom CG is used, a relay lens is used as well.
+                    obj.RL = RelayLens();
                     obj.RL.zoom = varargin{3};
                 end
             end

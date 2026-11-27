@@ -48,7 +48,7 @@ classdef Camera_GenTL  <  CameraLive & Camera
 
             switch val
                 case {'on','On'} % turn on the camera
-                    obj.setupSDK()
+
 
                     try
                         obj.hndl = videoinput('gentl',1,'Mono16');

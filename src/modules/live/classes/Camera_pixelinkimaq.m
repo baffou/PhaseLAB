@@ -50,7 +50,7 @@ classdef Camera_pixelinkimaq  <  CameraLive & Camera
 
             switch val
                 case {'on','On'} % turn on the camera
-                    obj.setupSDK()
+
 
                     try
                         obj.hndl.vid = videoinput('pixelinkimaq',1,'MONO16_5472x3648');

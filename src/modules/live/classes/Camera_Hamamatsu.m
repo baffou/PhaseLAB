@@ -56,7 +56,7 @@ classdef Camera_Hamamatsu  <  CameraLive & Camera
 
             switch val
                 case {'on','On'} % turn on the camera
-                    obj.setupSDK()
+
                     try
 
                         obj.hndl = struct();
